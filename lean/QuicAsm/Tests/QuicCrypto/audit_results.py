@@ -4,14 +4,14 @@ import json
 import re
 import struct
 from pathlib import Path
-from build import ROOT,OUT,run
+from build import ROOT,REPO,OUT,run
 from fixtures import cases
 from adversarial import cases as extra_cases
 from cases import write_case,changed
 
 def proofs():
-    print(run(['lake','--no-cache','build','+Tests.QuicCrypto.ProofAudit:olean']),end='')
-    report=run(['lake','env','lean','Tests/QuicCrypto/ProofAudit.lean'])
+    print(run(['lake','--no-cache','build','+QuicAsm.Tests.QuicCrypto.ProofAudit:olean']),end='')
+    report=run(['lake','env','lean','lean/QuicAsm/Tests/QuicCrypto/ProofAudit.lean'])
     groups=re.findall(r'depends on axioms:\s*\[([^]]*)\]',report)
     assert len(groups)+report.count('does not depend on any axioms')==24
     for group in groups:
@@ -62,7 +62,7 @@ def main():
     totals={key:sum(r[key] for r in records) for key in ('cases','trace_pairs','qemu')}
     dependencies=json.loads((ROOT/'Tests/QuicCrypto/provenance.json').read_text())['frozen_dependencies']
     for path,digest in dependencies.items():
-        assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
+        assert hashlib.sha256((REPO/path).read_bytes()).hexdigest()==digest,path
     (OUT/'summary.json').write_text(json.dumps(totals,indent=2)+'\n')
     print('PASS snapshots/GNU/QEMU/frozen dependencies:',totals)
 

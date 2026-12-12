@@ -49,4 +49,6 @@ def probe : IO Unit := do
   if state.failed.isSome then
     IO.println s!"failure {state.failed}"
 
-def main : IO Unit := probe
+
+-- Scratch driver: not an executable entry (the loopback owns the tests target).
+def debugMain : IO Unit := probe

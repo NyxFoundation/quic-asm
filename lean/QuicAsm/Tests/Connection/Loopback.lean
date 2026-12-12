@@ -316,3 +316,6 @@ def run : IO Unit := do
 def main : IO Unit := run
 
 end QuicAsm.Tests.Connection
+
+-- Lake binds the executable entry to a root-level main of the root module.
+def main : IO Unit := QuicAsm.Tests.Connection.run
