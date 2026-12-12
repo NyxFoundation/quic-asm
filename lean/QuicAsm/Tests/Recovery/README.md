@@ -1,7 +1,7 @@
 # QUIC recovery leaves
 
-Independent executable natural-number Specs live in `Libp2pAsm/Spec/Quic/Recovery`.
-Independent typed RV64IM implementations live in `Libp2pAsm/Asm/Quic/Recovery`.
+Independent executable natural-number Specs live in `QuicAsm/Spec/Quic/Recovery`.
+Independent typed RV64IM implementations live in `QuicAsm/Asm/Quic/Recovery`.
 `Asm.Quic.Recovery.program name` returns a checked `SAsm.Stmt`; lower and emit it
 using the existing RV64 encoder. It contains ordinary RV64IM instructions only.
 There is no runtime Spec interpreter, host protocol implementation, cryptographic
