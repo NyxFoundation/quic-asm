@@ -28,7 +28,7 @@ Ping) with its limits vocabulary.
 | [Kraken](https://github.com/AeneasVerif/kraken) | `58b530af382b0739e72531ff0a153f284b792873` (family pin, goldilocks-asm pattern) |
 
 Provenance: assets extracted from [NyxFoundation/p2p-asm](https://github.com/NyxFoundation/p2p-asm)
-(see `LICENSES/`). Family standard: `NyxFoundation/verity@<pinned-sha>/docs/asm-standard/ARCHITECTURE.md`.
+(see `LICENSES/`). Family standard: [verity@d67f082/docs/asm-standard/ARCHITECTURE.md](https://github.com/NyxFoundation/verity/blob/d67f082ae2f85d1c557bab1e9ed39f13aea9a5f7/docs/asm-standard/ARCHITECTURE.md).
 
 ## Build
 
