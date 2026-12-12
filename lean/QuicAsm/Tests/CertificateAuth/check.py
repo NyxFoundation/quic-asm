@@ -2,7 +2,7 @@ import argparse
 import json
 import os
 import subprocess
-from build import compile_probe, ROOT
+from build import compile_probe, ROOT, REPO
 from cases import smoke
 
 
@@ -15,7 +15,7 @@ def main():
     parser.add_argument('--prefix', default=os.environ.get('RISCV_PREFIX', 'riscv64-unknown-elf-'))
     parser.add_argument('--qemu', default=os.environ.get('QEMU_RISCV64', 'qemu-riscv64'))
     args = parser.parse_args()
-    probe = (ROOT / 'build/certificate-auth/lake-probe/.lake/build/bin/certificate-auth-probe'
+    probe = (REPO / '.lake/build/bin/quic-asm-certificate-auth-probe'
              if args.no_build else compile_probe())
     from matrix import suites
     for kind, fixtures in (suites() if args.matrix else smoke()).items():

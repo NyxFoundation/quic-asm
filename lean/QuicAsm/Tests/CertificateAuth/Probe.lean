@@ -94,3 +94,6 @@ def main (args : List String) : IO Unit := match args with
   | _ => throw (IO.userError "usage: certificate-auth-probe operation directory")
 
 end QuicAsm.Tests.CertificateAuth
+
+-- Lake executables bind the entry point to a root-level main of the root module.
+def main (args : List String) : IO Unit := QuicAsm.Tests.CertificateAuth.main args

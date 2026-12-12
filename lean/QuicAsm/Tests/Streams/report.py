@@ -2,9 +2,7 @@
 from pathlib import Path
 import argparse,hashlib,json,re
 ROOT=Path(__file__).resolve().parents[2]
-OWNED=['Libp2pAsm/Spec/Stream','Libp2pAsm/Asm/Stream','Libp2pAsm/Refinement/Stream',
-       'Libp2pAsm/Spec/Multistream','Libp2pAsm/Asm/Multistream',
-       'Libp2pAsm/Spec/Ping','Libp2pAsm/Asm/Ping','Tests/Streams']
+OWNED=['Spec/Stream','Spec/Multistream','Spec/Ping','Tests/Streams']
 LEAVES=['receive','consume','peek','append','reserve','settle','ack','stop','id','ordinal',
         'negotiate','neg-emit','neg-timer','ping-begin','ping-feed','ping-release',
         'ping-finish','ping-cancel','ping-timer','ping-quota']

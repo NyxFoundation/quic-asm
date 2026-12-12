@@ -84,3 +84,6 @@ def main (args : List String) : IO Unit := do
   | [kind,dir] => run kind dir
   | _ => throw (IO.userError "usage: streams-probe leaf directory")
 end QuicAsm.Tests.Streams
+
+-- Lake executables bind the entry point to a root-level main of the root module.
+def main (args : List String) : IO Unit := QuicAsm.Tests.Streams.main args

@@ -194,3 +194,6 @@ def main (args : List String) : IO Unit := do
     ++ "exact buffers and registers")
 
 end QuicAsm.Tests.Pipeline
+
+-- Lake executables bind the entry point to a root-level main of the root module.
+def main (args : List String) : IO Unit := QuicAsm.Tests.Pipeline.main args
