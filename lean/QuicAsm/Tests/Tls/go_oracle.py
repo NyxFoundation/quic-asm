@@ -12,11 +12,11 @@ from schedule_oracle import H, oracle
 
 def generate():
     OUT.mkdir(parents=True, exist_ok=True)
-    go = os.environ.get('TLS_TEST_GO', 'go')
+    go = os.environ.get('TLS_TEST_GO', str(ROOT/'tool/bin/go') if (ROOT/'tool/bin/go').exists() else 'go')
     env = dict(os.environ, GOTOOLCHAIN='go1.24.1', GOCACHE=str(OUT/'gocache'))
     version = run([go, 'version'], env=env).strip()
     assert version.startswith('go version go1.24.1 '), version
-    traces = json.loads(run([go, '-C', str(ROOT/'Tests/Tls/go'), 'run', '.'], env=env))
+    traces = json.loads(run([go, '-C', str(ROOT/'lean/QuicAsm/Tests/Tls/go'), 'run', '.'], env=env))
     (OUT/'go-traces.json').write_text(json.dumps(traces, indent=2)+'\n')
     return traces
 

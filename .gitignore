@@ -2,3 +2,5 @@
 build/
 __pycache__/
 *.pyc
+lean/QuicAsm/Tests/*/.build/
+lean/QuicAsm/Tests/HashCrypto/build/

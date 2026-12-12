@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = ROOT / 'Tests/Tls/.build'
+OUT = ROOT / 'lean/QuicAsm/Tests/Tls/.build'
 
 
 
