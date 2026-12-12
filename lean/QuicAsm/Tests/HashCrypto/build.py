@@ -38,7 +38,7 @@ def build(modules):
     targets = [f"+{module}:olean" for module in modules]
     print(run(["lake", "--no-cache", "build", *targets], timeout=300), end="", flush=True)
     lean, env = lean_environment()
-    if "QuicAsm.Tests.HashCrypto.ProofAudit" in modules:
+    if "QuicAsm.QuicAsm.Tests.HashCrypto.ProofAudit" in modules:
         source = ROOT / "lean/QuicAsm/Tests/HashCrypto/ProofAudit.lean"
         audit = run([lean, str(source)], env=env)
         audit_proofs(audit)
@@ -47,4 +47,4 @@ def build(modules):
 
 
 if __name__ == "__main__":
-    build(["QuicAsm.Tests.HashCrypto.ProofAudit", "QuicAsm.Tests.HashCrypto.Probe"])
+    build(["QuicAsm.QuicAsm.Tests.HashCrypto.ProofAudit", "QuicAsm.QuicAsm.Tests.HashCrypto.Probe"])

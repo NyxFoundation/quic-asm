@@ -1,25 +1,26 @@
 import QuicAsm.Tests.HashCrypto.Trace
+import CodecAsm.Rv64.Encoding
 
 namespace QuicAsm.Tests.HashCrypto
-open Rv64
+open _root_.CodecAsm.Rv64
 open CryptoAsm.Tests.AsmCrypto (check snapshot)
 
 private def emit (kind : String) (dir : System.FilePath) : IO (Array Instr) := do
   let stmt ← match body kind with
     | .ok s => pure s | .error e => throw (IO.userError e)
   let .ok code := stmt.lower | throw (IO.userError "SAsm validation failed")
-  let .ok bytes := encodeProgram code | throw (IO.userError "encode failed")
-  IO.FS.writeFile (dir / "protocol.S") (Codegen.assembly code)
+  let .ok bytes := CodecAsm.Rv64.encodeProgram code | throw (IO.userError "encode failed")
+  IO.FS.writeFile (dir / "protocol.S") (_root_.CodecAsm.Codegen.assembly code)
   IO.FS.writeBinFile (dir / "encoded.bin") bytes
   if kind == "sha256" || kind == "sha512" then
     let v := variant kind
-    let .ok compression := (QuicAsm.CodecAsm.Asm.Crypto.Sha2.compress v).lower
+    let .ok compression := (_root_.CodecAsm.Asm.Crypto.Sha2.compress v).lower
       | throw (IO.userError "compression lowering failed")
     check "retain original compression instruction counts"
       (compression.size == if kind == "sha256" then 230 else 197)
-    let .ok original := encodeProgram compression | throw (IO.userError "compression encoding")
+    let .ok original := CodecAsm.Rv64.encodeProgram compression | throw (IO.userError "compression encoding")
     IO.FS.writeBinFile (dir / "compression.bin") original
-  IO.FS.writeBinFile (dir / "constants.bin") ⟨AsmCrypto.constants (variant kind)⟩
+  IO.FS.writeBinFile (dir / "constants.bin") ⟨CryptoAsm.Tests.AsmCrypto.constants (variant kind)⟩
   IO.println s!"{kind}: {code.size} typed instructions; checked SAsm and call relocations"
   return code
 
