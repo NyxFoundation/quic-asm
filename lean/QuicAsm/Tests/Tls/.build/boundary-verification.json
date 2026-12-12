@@ -1,8 +1,0 @@
-{
-  "kind": "boundary",
-  "cases": 13,
-  "trace_pairs": 0,
-  "qemu": 26,
-  "instructions": 53,
-  "sha256": "bc350743926ff690364235212dc5e640670d78e0095210cd05e7240e91ee0089"
-}
