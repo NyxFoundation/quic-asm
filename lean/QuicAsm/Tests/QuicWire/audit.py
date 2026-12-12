@@ -5,11 +5,12 @@ import subprocess
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
+REPO=ROOT.parents[1]
 
 
 def main():
-    subprocess.run(['lake','build','Tests.QuicWire.ProofAudit','Tests.QuicWire.SpecTests'],cwd=ROOT,check=True)
-    result=subprocess.run(['lake','env','lean','Tests/QuicWire/ProofAudit.lean'],cwd=ROOT,
+    subprocess.run(['lake','build','QuicAsm.Tests.QuicWire.ProofAudit','QuicAsm.Tests.QuicWire.SpecTests'],cwd=REPO,check=True)
+    result=subprocess.run(['lake','env','lean','lean/QuicAsm/Tests/QuicWire/ProofAudit.lean'],cwd=REPO,
         check=True,capture_output=True,text=True)
     sets=re.findall(r'depends on axioms:\s*\[([^]]*)\]',result.stdout)
     closed=result.stdout.count('does not depend on any axioms')
@@ -17,7 +18,7 @@ def main():
     assert count>0 and len(sets)+closed==count
     assert all(set(s.replace(',',' ').split()) <= {'propext','Quot.sound','Classical.choice'} for s in sets)
     for root in ('Spec','Asm','Refinement'):
-        directory=ROOT/f'Libp2pAsm/{root}/Quic'
+        directory=ROOT/f'QuicAsm/{root}/Quic'
         paths=list(directory.glob('Wire*.lean'))+list((directory/'Wire').rglob('*.lean'))
         for path in paths:
             assert not re.search(r'\b(sorry|admit|native_decide|unsafe|axiom)\b',path.read_text()),path

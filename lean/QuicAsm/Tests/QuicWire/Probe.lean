@@ -70,3 +70,6 @@ def main (args : List String) : IO Unit := do
   | _ => throw (IO.userError "usage: quic-wire-probe kind directory")
 
 end QuicAsm.Tests.QuicWire
+
+-- Lake executables bind the entry point to a root-level main of the root module.
+def main (args : List String) : IO Unit := QuicAsm.Tests.QuicWire.main args

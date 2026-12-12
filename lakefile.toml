@@ -1,6 +1,6 @@
 name = "quic-asm"
 version = "0.1.0"
-defaultTargets = ["QuicAsm", "QuicAsmAsm", "quic-asm-tests", "quic-asm-tls-probe", "quic-asm-quic-wire-probe", "quic-asm-quic-crypto-probe", "quic-asm-kraken-smoke", "QuicAsm.Tests.Axioms"]
+defaultTargets = ["QuicAsm", "QuicAsmAsm", "quic-asm-tests", "quic-asm-tls-probe", "quic-asm-quic-wire-probe", "quic-asm-streams-probe", "quic-asm-pipeline-probe", "quic-asm-certificate-auth-probe", "quic-asm-quic-crypto-probe", "quic-asm-kraken-smoke", "QuicAsm.Tests.Axioms"]
 
 [[require]]
 name = "codec-asm"
@@ -59,3 +59,18 @@ root = "QuicAsm.Tests.QuicCrypto.Probe"
 name = "quic-asm-kraken-smoke"
 srcDir = "lean"
 root = "QuicAsm.Tests.KrakenSmoke"
+
+[[lean_exe]]
+name = "quic-asm-streams-probe"
+srcDir = "lean"
+root = "QuicAsm.Tests.Streams.Probe"
+
+[[lean_exe]]
+name = "quic-asm-pipeline-probe"
+srcDir = "lean"
+root = "QuicAsm.Tests.Pipeline.Probe"
+
+[[lean_exe]]
+name = "quic-asm-certificate-auth-probe"
+srcDir = "lean"
+root = "QuicAsm.Tests.CertificateAuth.Probe"
