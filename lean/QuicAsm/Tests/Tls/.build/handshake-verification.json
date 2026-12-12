@@ -1,0 +1,8 @@
+{
+  "kind": "handshake",
+  "cases": 33,
+  "trace_pairs": 0,
+  "qemu": 66,
+  "instructions": 6211,
+  "sha256": "fca8b84e0bae1a5ef87b0a2ba702f45ad7bbb52a2c0416b7207f3ba4cf1fda52"
+}

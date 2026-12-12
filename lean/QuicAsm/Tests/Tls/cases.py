@@ -3,6 +3,12 @@ from dataclasses import dataclass, field
 import re
 import struct
 from build import ROOT
+from pathlib import Path
+import os
+DEP = ROOT/'.lake/packages/crypto-asm'
+if not DEP.exists(): DEP = ROOT.parent/'crypto-asm-staging'
+DEP = Path(DEP)
+
 from schedule_oracle import oracle, published
 
 PRESERVED = (1, 2, 3, 4, 8, 9, *range(18, 28))
@@ -99,7 +105,7 @@ def write_case(path, kind, c, index):
     regs[1:4] = [0x80000, sp, 0x700000]
     regs[10] = desc
     if kind == 'boundary': regs[10:12] = c.a
-    source = (ROOT/'Libp2pAsm/Spec/Crypto/SHA256.lean').read_text()
+    source = (DEP/'lean/CryptoAsm/Spec/Crypto/SHA256.lean').read_text()
     constants = source.split('def roundConstants', 1)[1].split('#v[', 1)[1].split(']', 1)[0]
     table = b''.join(struct.pack('<Q', int(x, 16)) for x in re.findall(r'0x[0-9a-f]+', constants))
     guarded = lambda data, offset=0: b'\xa5'*(8+offset)+data+b'\x5a'*8

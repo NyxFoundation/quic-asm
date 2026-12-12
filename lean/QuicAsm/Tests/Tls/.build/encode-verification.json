@@ -1,0 +1,8 @@
+{
+  "kind": "encode",
+  "cases": 32,
+  "trace_pairs": 0,
+  "qemu": 64,
+  "instructions": 18116,
+  "sha256": "e4aa845b448b2f540207fa9d08a6d2cfb62f130a507cbc9df6b3f515245d6bd9"
+}

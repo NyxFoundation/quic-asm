@@ -3,6 +3,12 @@ import struct
 import re
 from dataclasses import replace
 from build import ROOT
+from pathlib import Path
+import os
+DEP = ROOT/'.lake/packages/crypto-asm'
+if not DEP.exists(): DEP = ROOT.parent/'crypto-asm-staging'
+DEP = Path(DEP)
+
 from oracle import oracle
 from vectors import SAMPLES,MASKS
 
@@ -59,7 +65,7 @@ def write_case(directory,kind,c,index):
     fields,desc,sp=arguments(kind,c,align)
     regs=[0]+[0x8192a3b4c5d6e700+64*index+i for i in range(1,32)]
     regs[1:4]=[0x80000,sp,0x700000]; regs[10]=desc
-    source=(ROOT/'Libp2pAsm/Spec/Crypto/SHA256.lean').read_text()
+    source=(DEP/'CryptoAsm/Spec/Crypto/SHA256.lean').read_text()
     constants=source.split('def roundConstants',1)[1].split('#v[',1)[1].split(']',1)[0]
     table=b''.join(struct.pack('<Q',int(x,16)) for x in re.findall(r'0x[0-9a-f]+',constants))
     metadata=struct.pack('<'+'Q'*len(fields),*fields).ljust(256,b'\x66')+table

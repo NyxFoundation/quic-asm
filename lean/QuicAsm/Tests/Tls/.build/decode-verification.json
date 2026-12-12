@@ -1,0 +1,8 @@
+{
+  "kind": "decode",
+  "cases": 1228,
+  "trace_pairs": 0,
+  "qemu": 2456,
+  "instructions": 16839,
+  "sha256": "e93690e56fe2d4494e9c4e75af96ea862644beab69a347e08277ae1f71bd3e66"
+}

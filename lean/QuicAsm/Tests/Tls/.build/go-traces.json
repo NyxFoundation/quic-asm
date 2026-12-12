@@ -1,0 +1,296 @@
+[
+  {
+    "Name": "mutual-auth",
+    "Events": [
+      {
+        "Endpoint": "client",
+        "Kind": "write",
+        "Level": "Initial",
+        "Data": "010000b70303c5a89203fc7752536db3bb4be2fd60789a2217676a710728f99bec470f74efc500000613011302130301000088000b00020100ff010001000017000000120000003900020000000500050100000000000a00060004001d0017000d001a0018080404030807080508060401050106010503060302010203001000090007066c6962703270002b0003020304003300260024001d00204523324a92129af9ebd847f40f8f9c09f5d475e573c3293a8204b41c5db5a219",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "4",
+        "Level": "Initial",
+        "Data": "0000",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "write",
+        "Level": "Initial",
+        "Data": "0200005603037532e6834f1cf5e063722ae7012206e3a18398f21d15c8770017238ad8c7b15d00130100002e002b0002030400330024001d00205443a292248e2af791437c0e46ecdd07f372b4d1d2abae9e0895c6822f9b2871",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "write-secret",
+        "Level": "Handshake",
+        "Data": "e61f092f9eb6c5b3f2c0a3ce8e916a6ee5914d09b07ba126c9e243d36c23ff16",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "read-secret",
+        "Level": "Handshake",
+        "Data": "30c00a8a9c73e5e88416f2f274ea62caff6e7aa604c63ed10844ef3d358e07ad",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "write",
+        "Level": "Handshake",
+        "Data": "080000150013001000090007066c69627032700039000200000d0000290000260005000000120000000d001a00180804040308070805080604010501060105030603020102030b0000f6000000f20000ed3081ea30819da003020102020101300506032b657030143112301006035504031309746573742d6f6e6c793020170d3730303130313030303030305a180f32313030303130313030303030305a30143112301006035504031309746573742d6f6e6c79302a300506032b6570032100a35ac5b476172e83f5638adaa46cd2b289e007fe8c7c639babb2cf5a5fbb3a22a3123010300e0603551d0f0101ff040403020780300506032b6570034100323607beb7c1eda003d3b54280a9e76d716ee8ecd88de0e686c6bda37edb6cfa528aacb655d2b99d719dff3a219d10b08b1df1126b7446c95487217579f4a10d00000f00004408070040ae398e31bcddae3668aebcad0368f0fdf22a2577fc65711d1913d3e0a9fe255bf62504255897d0bef186c421e064e207af2d52fc59fa2fc795043b9efa12eb0a140000208d746431be782475c61834e0efb9a6222371098e617248ff857452a8ababdde2",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "write-secret",
+        "Level": "Application",
+        "Data": "329925e6ac3d08793fda30c7ef10a8eefb73fcff82594e2658dd3af055b17dc7",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "write-secret",
+        "Level": "Handshake",
+        "Data": "30c00a8a9c73e5e88416f2f274ea62caff6e7aa604c63ed10844ef3d358e07ad",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "read-secret",
+        "Level": "Handshake",
+        "Data": "e61f092f9eb6c5b3f2c0a3ce8e916a6ee5914d09b07ba126c9e243d36c23ff16",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "4",
+        "Level": "Initial",
+        "Data": "0000",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "write",
+        "Level": "Handshake",
+        "Data": "0b0000f6000000f20000ed3081ea30819da003020102020101300506032b657030143112301006035504031309746573742d6f6e6c793020170d3730303130313030303030305a180f32313030303130313030303030305a30143112301006035504031309746573742d6f6e6c79302a300506032b6570032100a35ac5b476172e83f5638adaa46cd2b289e007fe8c7c639babb2cf5a5fbb3a22a3123010300e0603551d0f0101ff040403020780300506032b6570034100323607beb7c1eda003d3b54280a9e76d716ee8ecd88de0e686c6bda37edb6cfa528aacb655d2b99d719dff3a219d10b08b1df1126b7446c95487217579f4a10d00000f0000440807004043d72b6f7c17f18c5ea11a75932c8845e25f2455827624e5cfe833368154e9a59eb144e16a2440141eb7f856419fc5c011c4b51a32d3466a112227bf021a7e06140000207a3c1af00df8b641c8ec799bccfeb827dda009cec0ef2fa0c210eb46b1b71ab2",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "write-secret",
+        "Level": "Application",
+        "Data": "6dd439e18a37bbe5493edb03046fafa7f3249f9b4114fb6b0fa29e2da90bb50f",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "7",
+        "Level": "Initial",
+        "Data": "",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "read-secret",
+        "Level": "Application",
+        "Data": "329925e6ac3d08793fda30c7ef10a8eefb73fcff82594e2658dd3af055b17dc7",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "7",
+        "Level": "Initial",
+        "Data": "",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "read-secret",
+        "Level": "Application",
+        "Data": "6dd439e18a37bbe5493edb03046fafa7f3249f9b4114fb6b0fa29e2da90bb50f",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "write",
+        "Level": "Application",
+        "Data": "0400016800093a80aae1022900015b57f412f9800d54a7bcff6a627eef18d17ec8a8a91ee586021fb657dae5e61391b9cd629e6e2e7b2b52a354bbdec08dd3973b752048629bc364dc89ea9b3e3738c906518f212ed3b74b3d9bcfcb8fccf6f23710cf8617263f1a44c3167f886954d31fc05740c0996588ba39526b2723497bd9b7bdecd265514d920541400c894325b398da0f310f0e5e9c35d27cf4cf17b25c2aff825b16ab07b9b189037dbc4b9e240fb1d35888e3279887c8e27848a134f513ce7c8247aa1809db80971ec6d20818e719216025541ab344af829b4abbc33d80e4dcfd59f072c4abe3c0a8ca8be6ace4959d287712e092666b6d6bea5f5e1c8cb36a335c4706482cce14907000e52a6c40c2e3d0acfd341972c50b90f87ce07d5c6cf834c4bc2165ff262fbd6dc75b57087721e5a628479198d09b71b92a95508b0268f69598c1ba3de64ba48f7410a75add00d43e88f9d3cf5503ddf1c4b05346bbd1fe7475f7a10000",
+        "Suite": 0
+      }
+    ],
+    "ClientRandom": [
+      "c5a89203fc7752536db3bb4be2fd60789a2217676a710728f99bec470f74efc5",
+      "44",
+      "22717a651632d74fd0408c6bb5c67b48e908b4bd7205d21f74bedeb22163fea5"
+    ],
+    "ServerRandom": [
+      "05b92d0cae1de125849563b96a36cafe9573794da7a1c3f1d856105e42cf9f19",
+      "f023e8fc74e693a58e2e1bcff5b018b8a5fc7272794ae8e384a1e15badb33c4c",
+      "7532e6834f1cf5e063722ae7012206e3a18398f21d15c8770017238ad8c7b15d",
+      "17",
+      "3a894617adfdd2b73df8cc00b521fbbbe2199a91ff12381962002b58e4d1ea9a",
+      "57f412f9800d54a7bcff6a627eef18d1",
+      "2902e1aa"
+    ],
+    "KeyLog": "CLIENT_HANDSHAKE_TRAFFIC_SECRET c5a89203fc7752536db3bb4be2fd60789a2217676a710728f99bec470f74efc5 30c00a8a9c73e5e88416f2f274ea62caff6e7aa604c63ed10844ef3d358e07ad\nSERVER_HANDSHAKE_TRAFFIC_SECRET c5a89203fc7752536db3bb4be2fd60789a2217676a710728f99bec470f74efc5 e61f092f9eb6c5b3f2c0a3ce8e916a6ee5914d09b07ba126c9e243d36c23ff16\nCLIENT_TRAFFIC_SECRET_0 c5a89203fc7752536db3bb4be2fd60789a2217676a710728f99bec470f74efc5 6dd439e18a37bbe5493edb03046fafa7f3249f9b4114fb6b0fa29e2da90bb50f\nSERVER_TRAFFIC_SECRET_0 c5a89203fc7752536db3bb4be2fd60789a2217676a710728f99bec470f74efc5 329925e6ac3d08793fda30c7ef10a8eefb73fcff82594e2658dd3af055b17dc7\nCLIENT_HANDSHAKE_TRAFFIC_SECRET c5a89203fc7752536db3bb4be2fd60789a2217676a710728f99bec470f74efc5 30c00a8a9c73e5e88416f2f274ea62caff6e7aa604c63ed10844ef3d358e07ad\nSERVER_HANDSHAKE_TRAFFIC_SECRET c5a89203fc7752536db3bb4be2fd60789a2217676a710728f99bec470f74efc5 e61f092f9eb6c5b3f2c0a3ce8e916a6ee5914d09b07ba126c9e243d36c23ff16\nCLIENT_TRAFFIC_SECRET_0 c5a89203fc7752536db3bb4be2fd60789a2217676a710728f99bec470f74efc5 6dd439e18a37bbe5493edb03046fafa7f3249f9b4114fb6b0fa29e2da90bb50f\nSERVER_TRAFFIC_SECRET_0 c5a89203fc7752536db3bb4be2fd60789a2217676a710728f99bec470f74efc5 329925e6ac3d08793fda30c7ef10a8eefb73fcff82594e2658dd3af055b17dc7\n"
+  },
+  {
+    "Name": "mutual-auth-hrr",
+    "Events": [
+      {
+        "Endpoint": "client",
+        "Kind": "write",
+        "Level": "Initial",
+        "Data": "010000b70303207627cede14437027c4e75b7bd1a5f8fae93d27e61bd7d52dd781de1ac5a4f900000613011302130301000088000b00020100ff010001000017000000120000003900020000000500050100000000000a00060004001d0017000d001a0018080404030807080508060401050106010503060302010203001000090007066c6962703270002b0003020304003300260024001d0020b4df0d04a37339626aead81efb1ece10f9d5ed7627834ee5e389b400c54f3515",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "write",
+        "Level": "Initial",
+        "Data": "020000340303cf21ad74e59a6111be1d8c021e65b891c2a211167abb8c5e079e09e2c8a8339c00130100000c002b00020304003300020017",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "write",
+        "Level": "Initial",
+        "Data": "010000d80303207627cede14437027c4e75b7bd1a5f8fae93d27e61bd7d52dd781de1ac5a4f9000006130113021303010000a9000b00020100ff010001000017000000120000003900020000000500050100000000000a00060004001d0017000d001a0018080404030807080508060401050106010503060302010203001000090007066c6962703270002b00030203040033004700450017004104adcf14ce08dd17d0a84d5171252c194aea6f533d82589e40443b81e3bfe92282d506dbfb4dddc4746962f22aef641041a680a44513fce131be3ada95bad26bc5",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "4",
+        "Level": "Initial",
+        "Data": "0000",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "write",
+        "Level": "Initial",
+        "Data": "020000770303d020be9bfb4d93f6f08bc97403e9dc9b4f154bcb017d9a16747e460a1a2e068a00130100004f002b00020304003300450017004104ff6183bf476e6f86cf7d10e02d5755eadfe39b3416531c6173eb241e96d5dade7ad8325cabbb9cf07af2f7bafa8b1a847f39ea4ebf9ff4024d525e1d671a766b",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "write-secret",
+        "Level": "Handshake",
+        "Data": "dd43d3385ffe3b820a179f1e445626d6f34bc36326141b9ede9dd8dffdd2be06",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "read-secret",
+        "Level": "Handshake",
+        "Data": "d35c36457470d9b2c3195681be0e1f041dfeeb7f265e62a48bb375fbfd466f41",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "write",
+        "Level": "Handshake",
+        "Data": "080000150013001000090007066c69627032700039000200000d0000290000260005000000120000000d001a00180804040308070805080604010501060105030603020102030b0000f6000000f20000ed3081ea30819da003020102020101300506032b657030143112301006035504031309746573742d6f6e6c793020170d3730303130313030303030305a180f32313030303130313030303030305a30143112301006035504031309746573742d6f6e6c79302a300506032b6570032100dba4921e5a235e75558a9b36d2ee059a0cc694aa1335f166af9041636385e059a3123010300e0603551d0f0101ff040403020780300506032b6570034100fa3edc305ad9aac01fcc99faa1a008a7dd57da21e79088b23882b639324d5a4ce42d7ec7946dd585a174fa5d3604a4d9e29a57b19c540eca51a592411f3c990600000f00004408070040bd03a620d1e96f7b29d0eb462a911d43d9088ac817bde029a919ad8a74e3030118535bea4c8dccc1c3988780d88d6290283c330ffc726fc29a8cc52e6cf4b8061400002023f8b602f3a8b2e6b60949395789829a6371bd56aa4c970cea514cfc728e288b",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "write-secret",
+        "Level": "Application",
+        "Data": "a7e2517bb73b0b2d7212a2d50f2f5391cda0c6a9229c81287f3dccc66e888c06",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "write-secret",
+        "Level": "Handshake",
+        "Data": "d35c36457470d9b2c3195681be0e1f041dfeeb7f265e62a48bb375fbfd466f41",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "read-secret",
+        "Level": "Handshake",
+        "Data": "dd43d3385ffe3b820a179f1e445626d6f34bc36326141b9ede9dd8dffdd2be06",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "4",
+        "Level": "Initial",
+        "Data": "0000",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "write",
+        "Level": "Handshake",
+        "Data": "0b0000f6000000f20000ed3081ea30819da003020102020101300506032b657030143112301006035504031309746573742d6f6e6c793020170d3730303130313030303030305a180f32313030303130313030303030305a30143112301006035504031309746573742d6f6e6c79302a300506032b6570032100dba4921e5a235e75558a9b36d2ee059a0cc694aa1335f166af9041636385e059a3123010300e0603551d0f0101ff040403020780300506032b6570034100fa3edc305ad9aac01fcc99faa1a008a7dd57da21e79088b23882b639324d5a4ce42d7ec7946dd585a174fa5d3604a4d9e29a57b19c540eca51a592411f3c990600000f0000440807004076843fabda5fc7a17bcc1a76166f7865d8d9224abd36ac284741f75e14c1d61c63aa32e0f42db0e8496eea9a884df1b5d16afa6f9e2d6c7aeb4e47cc5f251b051400002092d055db2a6867cb1a7673174f61093324b3f96614b8394f87c27936a8ec97de",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "write-secret",
+        "Level": "Application",
+        "Data": "cee727484814138bdf424dd07a456a41524c0091ffeee399376f276f1e0fe9df",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "7",
+        "Level": "Initial",
+        "Data": "",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "client",
+        "Kind": "read-secret",
+        "Level": "Application",
+        "Data": "a7e2517bb73b0b2d7212a2d50f2f5391cda0c6a9229c81287f3dccc66e888c06",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "7",
+        "Level": "Initial",
+        "Data": "",
+        "Suite": 0
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "read-secret",
+        "Level": "Application",
+        "Data": "cee727484814138bdf424dd07a456a41524c0091ffeee399376f276f1e0fe9df",
+        "Suite": 4865
+      },
+      {
+        "Endpoint": "server",
+        "Kind": "write",
+        "Level": "Application",
+        "Data": "0400016800093a80cbc0c50600015b15c49b9e4f3c4783af018b2654673d8e52047f884d00f746c422d477a72dfc06125cafb0b9b039cc91217566dbb72a7aee671d44d6da5316b806a023252a61953cc6912604ff33d9d4572d04adf3e81c27838c4967186db1e046d931e062ad083973700c2241e80d73850a049995976906b36a6c1c7e9e2f77eb22392e9085d4ac254a434306e570042f1e75a3c1eb0a3f593b5bdc487fad44ae7a71c042bd85f2895137b936cac3a883cc98b5ffaa1a31292f985b2f5d83b8b9f432dbcbcfc262d43ad00889ee3b32a19010157b9fea3f572f0e7a32bd873a80b458723226abe202d09e6c633345409a52b076ced12b560c475fbd9ff9b46e9e02822c09a0f96d5700f4524287e704ae29799c0fd8293e1c2918481c2a86d4936293143bb9076c398d7409a5e8fa9d08d6f716ef2265f4f5f4d57c2217ee7739f70b6cc1290509e82db2ddea4e6676dc5c6d5ec0e79634fe019c1ea32e5f4f11580000",
+        "Suite": 0
+      }
+    ],
+    "ClientRandom": [
+      "207627cede14437027c4e75b7bd1a5f8fae93d27e61bd7d52dd781de1ac5a4f9",
+      "cf",
+      "d0492ca780e8eb9d572245e999ef30d56077c5a117b3302e5529b190b22d8467",
+      "66",
+      "cbbce3567f8e56745dbc61376b77de2aea2978fede549c871a424f2231a361f8"
+    ],
+    "ServerRandom": [
+      "a02c3a6b385a168d79a415c7faab21cecbdbfd304fc90f544350859c19f8fc19",
+      "27f92eed8e208b6030cea5d6cd36a3215337a9166ac85411d1c385b504abe450",
+      "d020be9bfb4d93f6f08bc97403e9dc9b4f154bcb017d9a16747e460a1a2e068a",
+      "7c",
+      "6c04dfd891dabbe0fe8ca17a23af05463316f7a939bda6945ec305b37427e922",
+      "15c49b9e4f3c4783af018b2654673d8e",
+      "06c5c0cb"
+    ],
+    "KeyLog": "CLIENT_HANDSHAKE_TRAFFIC_SECRET 207627cede14437027c4e75b7bd1a5f8fae93d27e61bd7d52dd781de1ac5a4f9 d35c36457470d9b2c3195681be0e1f041dfeeb7f265e62a48bb375fbfd466f41\nSERVER_HANDSHAKE_TRAFFIC_SECRET 207627cede14437027c4e75b7bd1a5f8fae93d27e61bd7d52dd781de1ac5a4f9 dd43d3385ffe3b820a179f1e445626d6f34bc36326141b9ede9dd8dffdd2be06\nCLIENT_TRAFFIC_SECRET_0 207627cede14437027c4e75b7bd1a5f8fae93d27e61bd7d52dd781de1ac5a4f9 cee727484814138bdf424dd07a456a41524c0091ffeee399376f276f1e0fe9df\nSERVER_TRAFFIC_SECRET_0 207627cede14437027c4e75b7bd1a5f8fae93d27e61bd7d52dd781de1ac5a4f9 a7e2517bb73b0b2d7212a2d50f2f5391cda0c6a9229c81287f3dccc66e888c06\nCLIENT_HANDSHAKE_TRAFFIC_SECRET 207627cede14437027c4e75b7bd1a5f8fae93d27e61bd7d52dd781de1ac5a4f9 d35c36457470d9b2c3195681be0e1f041dfeeb7f265e62a48bb375fbfd466f41\nSERVER_HANDSHAKE_TRAFFIC_SECRET 207627cede14437027c4e75b7bd1a5f8fae93d27e61bd7d52dd781de1ac5a4f9 dd43d3385ffe3b820a179f1e445626d6f34bc36326141b9ede9dd8dffdd2be06\nCLIENT_TRAFFIC_SECRET_0 207627cede14437027c4e75b7bd1a5f8fae93d27e61bd7d52dd781de1ac5a4f9 cee727484814138bdf424dd07a456a41524c0091ffeee399376f276f1e0fe9df\nSERVER_TRAFFIC_SECRET_0 207627cede14437027c4e75b7bd1a5f8fae93d27e61bd7d52dd781de1ac5a4f9 a7e2517bb73b0b2d7212a2d50f2f5391cda0c6a9229c81287f3dccc66e888c06\n"
+  }
+]

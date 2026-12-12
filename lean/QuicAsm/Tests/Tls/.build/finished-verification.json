@@ -1,0 +1,8 @@
+{
+  "kind": "finished",
+  "cases": 38,
+  "trace_pairs": 0,
+  "qemu": 76,
+  "instructions": 5584,
+  "sha256": "3b506a0c69d042151072741f3dae7c904b4f4a6dfda57ccbbd41129c7f03a1bf"
+}

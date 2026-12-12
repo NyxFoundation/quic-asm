@@ -1,0 +1,8 @@
+{
+  "kind": "application",
+  "cases": 33,
+  "trace_pairs": 0,
+  "qemu": 66,
+  "instructions": 5662,
+  "sha256": "6b40a9d611e91e2751c9d8aebe007ee70570b4fc4c34f9188c517bc641234676"
+}

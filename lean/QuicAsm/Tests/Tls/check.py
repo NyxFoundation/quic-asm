@@ -10,7 +10,7 @@ from build import ROOT, OUT, build, run
 from cases import cases, write_case
 
 sys.path.append(str(ROOT/'lean/QuicAsm/Tests/Tls'))
-sys.path.append(str(ROOT/'lean/CryptoAsm/Tests/HashCrypto'))
+sys.path.append(str((ROOT/'.lake/packages/crypto-asm' if (ROOT/'.lake/packages/crypto-asm').exists() else ROOT.parent/'crypto-asm-staging')/'lean/CryptoAsm/Tests/HashCrypto'))
 import native
 
 
