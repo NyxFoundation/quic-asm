@@ -1,0 +1,56 @@
+name = "quic-asm"
+version = "0.1.0"
+defaultTargets = ["QuicAsm", "QuicAsmAsm", "quic-asm-tests", "quic-asm-tls-probe", "quic-asm-quic-wire-probe", "quic-asm-quic-crypto-probe", "quic-asm-kraken-smoke", "QuicAsm.Tests.Axioms"]
+
+[[require]]
+name = "codec-asm"
+git = "https://github.com/NyxFoundation/codec-asm"
+rev = "6f6ca3a505e970926cb12ac6b387b20e806435f7"
+
+[[require]]
+name = "crypto-asm"
+git = "https://github.com/NyxFoundation/crypto-asm"
+rev = "cd525d8fc678929393c6e09daa757f7d73d785ee"
+
+[[require]]
+name = "Kraken"
+git = "https://github.com/AeneasVerif/kraken"
+rev = "58b530af382b0739e72531ff0a153f284b792873"
+
+[[lean_lib]]
+name = "QuicAsm"
+srcDir = "lean"
+globs = ["QuicAsm.Spec.*", "QuicAsm.Refinement.*", "QuicAsm.Tests.*"]
+leanOptions = { maxHeartbeats = 10000000 }
+
+[[lean_lib]]
+name = "QuicAsmAsm"
+srcDir = "asm/rv64"
+globs = ["QuicAsm.Asm.*"]
+leanOptions = { maxHeartbeats = 10000000 }
+
+[[lean_exe]]
+name = "quic-asm-tests"
+srcDir = "lean"
+root = "QuicAsm.Tests.Connection.Loopback"
+
+
+[[lean_exe]]
+name = "quic-asm-tls-probe"
+srcDir = "lean"
+root = "QuicAsm.Tests.Tls.Probe"
+
+[[lean_exe]]
+name = "quic-asm-quic-wire-probe"
+srcDir = "lean"
+root = "QuicAsm.Tests.QuicWire.Probe"
+
+[[lean_exe]]
+name = "quic-asm-quic-crypto-probe"
+srcDir = "lean"
+root = "QuicAsm.Tests.QuicCrypto.Probe"
+
+[[lean_exe]]
+name = "quic-asm-kraken-smoke"
+srcDir = "lean"
+root = "QuicAsm.Tests.KrakenSmoke"
