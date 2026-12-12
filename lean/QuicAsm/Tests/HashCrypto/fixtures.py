@@ -9,6 +9,9 @@ import struct
 
 from build import ROOT
 
+_REPO = ROOT / ".lake/packages/crypto-asm"
+if not _REPO.exists(): _REPO = ROOT.parent / "crypto-asm-staging"
+
 
 @dataclass(frozen=True)
 class Case:
@@ -66,14 +69,14 @@ def required(kind, case):
 
 def tables(kind):
     name = "SHA512" if kind == "sha512" else "SHA256"
-    text = (ROOT / f"Libp2pAsm/Spec/Crypto/{name}.lean").read_text()
+    text = (_REPO / f"lean/CryptoAsm/Spec/Crypto/{name}.lean").read_text()
     table = text.split("def roundConstants", 1)[1].split("#v[", 1)[1].split("]", 1)[0]
     return b"".join(struct.pack("<Q", int(x, 16)) for x in re.findall(r"0x[0-9a-f]+", table))
 
 
 def sha_cases(kind, rng):
     # Read the existing published CAVP data, not the spec implementation.
-    source = (ROOT / f"Tests/Crypto/{kind.upper()}Vectors.lean").read_text()
+    source = ((ROOT/".lake/packages/crypto-asm" if (ROOT/".lake/packages/crypto-asm").exists() else ROOT.parent/"crypto-asm-staging") / "lean/CryptoAsm/Tests/Crypto" / f"{kind.upper()}Vectors.lean").read_text()
     records = re.findall(r'⟨"([^"]+)", (\d+),\s*(.*?)⟩', source, re.S)
     result = []
     for name, size, content in records:

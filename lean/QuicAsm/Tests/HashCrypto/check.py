@@ -17,7 +17,7 @@ def suite(args, kind):
     for i, case in enumerate(cases):
         write_case(directory / f"case-{i}", kind, case, i)
     (directory / "count.txt").write_text(str(len(cases)))
-    output = run([str(ROOT / ".lake/build/bin/libp2p-asm-hash-probe"), kind, str(directory)],
+    output = run([str(ROOT / ".lake/build/bin/quic-asm-hash-probe"), kind, str(directory)],
                  timeout=3600)
     print(output, end="", flush=True)
     (directory / "model.txt").write_text(output)
@@ -42,7 +42,7 @@ def main():
     parser.add_argument("--only", choices=("sha256", "sha512", "hmac", "extract", "expand", "tls", "length512"))
     args = parser.parse_args()
     build(["QuicAsm.Tests.HashCrypto.ProofAudit", "QuicAsm.Tests.HashCrypto.Probe"])
-    print(run(["lake", "build", "libp2p-asm-hash-probe"], timeout=300), end="", flush=True)
+    print(run(["lake", "build", "quic-asm-hash-probe"], timeout=900), end="", flush=True)
     kinds = [args.only] if args.only else ["sha256", "sha512", "hmac", "extract", "expand", "tls", "length512"]
     for kind in kinds:
         suite(args, kind)

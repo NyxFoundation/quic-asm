@@ -36,6 +36,11 @@ root = "QuicAsm.Tests.Connection.Loopback"
 
 
 [[lean_exe]]
+name = "quic-asm-hash-probe"
+srcDir = "lean"
+root = "QuicAsm.Tests.HashCrypto.Probe"
+
+[[lean_exe]]
 name = "quic-asm-tls-probe"
 srcDir = "lean"
 root = "QuicAsm.Tests.Tls.Probe"
