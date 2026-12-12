@@ -6,7 +6,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = ROOT / "build/native/hashes"
+OUT = ROOT / "lean/QuicAsm/Tests/HashCrypto/build/native/hashes"
 
 
 def run(command, *, env=None, binary=False, timeout=180):
@@ -38,7 +38,7 @@ def build(modules):
     targets = [f"+{module}:olean" for module in modules]
     print(run(["lake", "--no-cache", "build", *targets], timeout=300), end="", flush=True)
     lean, env = lean_environment()
-    if "Tests.HashCrypto.ProofAudit" in modules:
+    if "QuicAsm.Tests.HashCrypto.ProofAudit" in modules:
         source = ROOT / "lean/QuicAsm/Tests/HashCrypto/ProofAudit.lean"
         audit = run([lean, str(source)], env=env)
         audit_proofs(audit)
@@ -47,4 +47,4 @@ def build(modules):
 
 
 if __name__ == "__main__":
-    build(["Tests.HashCrypto.ProofAudit", "Tests.HashCrypto.Probe"])
+    build(["QuicAsm.Tests.HashCrypto.ProofAudit", "QuicAsm.Tests.HashCrypto.Probe"])
