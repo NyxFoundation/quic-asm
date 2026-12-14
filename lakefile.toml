@@ -32,7 +32,7 @@ leanOptions = { maxHeartbeats = 10000000 }
 [[lean_exe]]
 name = "quic-asm-tests"
 srcDir = "lean"
-root = "QuicAsm.Tests.Connection.Loopback"
+root = "QuicAsm.Tests.Connection.Main"
 
 
 [[lean_exe]]

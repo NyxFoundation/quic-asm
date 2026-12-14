@@ -1,4 +1,5 @@
 import QuicAsm.Spec.Connection.Conn
+import QuicAsm.Tests.Connection.Application
 
 /- Deterministic loopback: two Spec endpoints complete the full
 dial → entropy → QUIC/TLS 1.3 handshake with mutual libp2p certificate
@@ -310,12 +311,10 @@ def runLoopback : IO Unit := do
       serverLedger.size ≤ w.server.limits.maxSentPackets)
 
 def run : IO Unit := do
+  Application.run
   runLoopback
   runLossy
 
 def main : IO Unit := run
 
 end QuicAsm.Tests.Connection
-
--- Lake binds the executable entry to a root-level main of the root module.
-def main : IO Unit := QuicAsm.Tests.Connection.run

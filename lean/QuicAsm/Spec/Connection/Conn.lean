@@ -1152,6 +1152,7 @@ def applyAck (c : Conn) (level : Level) (ranges : List (Nat × Nat)) :
   let mut state := setSpaceOf c level spaceNext
   for (id, range) in commits do
     let updated := state.streams.map (fun e =>
+      if e.id != id then e else
       match Spec.Stream.Send.acknowledge e.send range with
       | .ok send' => {e with send := send'}
       | .error _ => e)
@@ -1340,45 +1341,32 @@ def kindLevel (k : Spec.Quic.Wire.PacketKind) : Except Error Level :=
   | .short => .ok .application
   | _ => .error .unsupported
 
-/-- Decrypt one packet with the receive keys selected by the (HP-masked) key
-phase bit. A fresh phase forces the single forward key update before
-decryption; a stale packet falls back to the previous keys. -/
-def decryptPacket (c : Conn) (space : Space) (level : Level)
+/-- Remove header protection before selecting the receive key generation.
+Only authenticated packets can commit a forward update; reordered old packets
+retain the current receive state. HP keys are unchanged across key updates. -/
+def decryptPacket (_c : Conn) (space : Space) (level : Level)
     (packet : Spec.Quic.Wire.Packet) (bytes : Array UInt8) (pos : Nat) :
     Except Error (Option (Decrypted × Space)) := do
-  let phase := if level == .application then shortKeyPhaseBit packet.first else false
-  let openable : Except Error (Option Space) :=
-    if phase == space.recvPhase then .ok (some space)
-    else if phase == !space.recvPhase && !space.recvUpdated then
-      match rekeyRecv space with
-      | .ok next => .ok (some next)
-      | .error _ => .ok none
-    else .ok none -- a second update, or a phase beyond this profile
-  match openable with
-  | .error e => .error e
-  | .ok none => .ok none
-  | .ok (some candidate) =>
-    match candidate.peerKey with
-    | none => .ok none
-    | some key =>
-      -- coalescing: the AEAD covers exactly this packet's own length span
-      let own : Array UInt8 :=
-        bytes.extract pos (min (pos + packet.pnOffset + packet.protectedLength) bytes.size)
-      let tryKeys (keys : List UInt8) : Except Error (Option Decrypted) :=
-        match QuicAsm.Spec.Crypto.Quic.unprotect keys.toArray own packet.pnOffset candidate.seenNext maxDatagram with
-        | .error _ => .ok none
-        | .ok opened =>
-          .ok (some (Decrypted.mk level opened.number
-            (opened.packet.extract opened.headerLength opened.packet.size)))
-      match tryKeys key with
-      | .ok (some result) => .ok (some (result, candidate))
-      | _ =>
-        match candidate.prevRecvKey with
-        | some prev =>
-          match tryKeys prev with
-          | .ok (some result) => .ok (some (result, candidate))
-          | _ => .ok none
-        | none => .ok none
+  let some key := space.peerKey | return none
+  let own := bytes.extract pos (min (pos + packet.pnOffset + packet.protectedLength) bytes.size)
+  if own.size < packet.pnOffset + 20 then return none
+  let .ok mask := QuicAsm.Spec.Crypto.Quic.hpMask key.toArray
+    (own.extract (packet.pnOffset+4) (packet.pnOffset+20)) | return none
+  let first := QuicAsm.Spec.Crypto.Quic.maskFirst own[0]! mask[0]!
+  let phase := level == .application && shortKeyPhaseBit first.toNat
+  let tryKeys (keys : List UInt8) : Option Decrypted :=
+    (QuicAsm.Spec.Crypto.Quic.unprotect keys.toArray own packet.pnOffset
+      space.seenNext maxDatagram).toOption.map fun opened =>
+        Decrypted.mk level opened.number
+          (opened.packet.extract opened.headerLength opened.packet.size)
+  if phase == space.recvPhase then
+    return (tryKeys key).map (fun result => (result, space))
+  if space.recvUpdated then
+    return space.prevRecvKey.bind fun previous =>
+      (tryKeys previous).map fun result => (result, space)
+  let .ok candidate := rekeyRecv space | return none
+  let some nextKey := candidate.peerKey | return none
+  return (tryKeys nextKey).map fun result => (result, candidate)
 
 /-- Handle one packet of a received datagram. -/
 def onPacket (c : Conn) (packet : Spec.Quic.Wire.Packet)
@@ -1452,8 +1440,9 @@ def onPacket (c : Conn) (packet : Spec.Quic.Wire.Packet)
             let (withFrames, frameActions) ← processFrames validated level d.payload now
             -- ACK-only and PADDING-only bytes are not ack-eliciting (RFC 9002 6.2);
             -- receiving them must not arm an acknowledgment in reply.
-            let spaced := recordPn (spaceOf keyed level) d.number keyed.limits.trackedPacketNumbers
-            let effective := {spaced with ackPending := ackEliciting d.payload}
+            let spaced := recordPn (spaceOf withFrames level) d.number keyed.limits.trackedPacketNumbers
+            let effective := {spaced with
+              ackPending := (spaceOf withFrames level).ackPending || ackEliciting d.payload}
             let recorded := setSpaceOf withFrames level effective
             let (advanced, tlsActions) ← advance recorded
             .ok (advanced, frameActions ++ tlsActions)
@@ -1485,7 +1474,13 @@ def onDatagram (c : Conn) (bytes : List UInt8) (now : Nat) :
     let (final, more) ← advance state
     return (final, actions ++ more)
 
-/-- Repacketize the oldest unacked record of one level with a fresh packet
+private def retransmittable (c : Conn) (record : SentRecord) : Bool :=
+  !record.crypto.isEmpty || record.streams.any fun (id, start, len, fin) =>
+    (c.streams.find? (fun e => e.id == id)).any fun e =>
+      e.send.pending.isNone && e.send.base ≤ start && start+len ≤ e.send.sent &&
+        (!fin || !e.send.finAck)
+
+/-- Repacketize the oldest unacked data record of one level with a fresh packet
 number: crypto ranges come from the sent log, stream payloads re-reserve from
 the immutable send state, and an empty body degrades to a PING probe. Raw
 ciphertext is never reused. The caller decides when the recovery wants this
@@ -1494,7 +1489,7 @@ def reemitLevel (c : Conn) (level : Level) :
     Except Error (Conn × List Action) := do
   if c.closedAt.isSome then return (c, [])
   let space := spaceOf c level
-  match space.unacked with
+  match space.unacked.reverse.filter (retransmittable c) with
   | oldest :: _ =>
     let log := logOf c level
     let mut state := c
@@ -1525,7 +1520,7 @@ def reemitLevel (c : Conn) (level : Level) :
       body := pingFrame
       cryptoPieces := []
     let draft : Draft := Draft.mk level body 0 0 cryptoPieces
-      (oldest.streams.map (fun (i, s, l, f) => (i, s, l, f))) false 0 True
+      (reserved.reverse.map (fun (e, r) => (e.id, r.start, r.length, r.fin))) false 0 True
     let rawLen ← draftRawLength state {draft with number := 0}
     if rawLen > maxDatagram then
       return (releaseReservations state reserved, [])
